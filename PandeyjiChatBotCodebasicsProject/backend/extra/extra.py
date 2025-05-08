@@ -1,9 +1,9 @@
 from fastapi import FastAPI
 from fastapi import Request
 from fastapi.responses import JSONResponse
-import random
 import ssl
 import uvicorn
+import secrets
 
 app = FastAPI()
 
@@ -52,7 +52,7 @@ def handle_eligibiliy_age(parameters: dict):
     age = parameters["age"]["amount"]
 
     if age>30:
-        answer = random.choice([
+        answer = secrets.choice([
             '''There are many folks who have learned necessary data analyst skills at a later age
             and successfully transitioned into a data analyst role. I know one person who made this transition
             at the age of 51 and his past background was physical therapist. I've a video on my YouTube channel 
